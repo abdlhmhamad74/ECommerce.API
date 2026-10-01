@@ -1,10 +1,12 @@
+using ECommerce.API.Extenions;
 using ECommerce.Infrastructure;
+using System.Threading.Tasks;
 
 namespace ECommerce.API
 {
     public class Program
     {
-        public static void Main(string[] args)
+        public static async Task Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
 
@@ -21,6 +23,8 @@ namespace ECommerce.API
             builder.Services.AddSwaggerGen();
 
             var app = builder.Build();
+
+            await app.SeedandmigrateDatabaseAsync();
 
             // Configure the HTTP request pipeline.
             if (app.Environment.IsDevelopment())
