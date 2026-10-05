@@ -12,19 +12,21 @@ using System.Threading.Tasks;
 namespace ECommerce.Infrastructure
 {
     public static class InfrastructureServiceRegisteration
-    { 
-        public static IServiceCollection AddInfrastructureServices(this IServiceCollection services, IConfiguration configuration)
+    {
+        public static IServiceCollection AddInfrastructureServices(
+            this IServiceCollection services,
+            IConfiguration configuration)
         {
             services.AddDbContext<Data.StoreDbContext>(options =>
             {
-                options.UseSqlServer(configuration.GetConnectionString("DefaultConnection"));
-                
-            });
-            services.AddScoped<IDataSeeder, CatalogDataSeeder>();
+                options.UseSqlServer(
+                    configuration.GetConnectionString("DefaultConnection"));
 
+            });
+
+            services.AddKeyedScoped<IDataSeeder, CatalogDataSeeder>("catalog");
 
             return services;
         }
-
     }
 }

@@ -15,7 +15,7 @@ namespace ECommerce.Domain.Entities.products
        public string PictureUrl { get; set; } = default!;
        public decimal Price { get; set; }
         #region Relationships
-        public ProductBrand ProductBrand { get; set; } = default!;
+        public ProductBrands ProductBrand { get; set; } = default!;
         public int BrandId { get; set; }
         public ProductType ProductType { get; set; } = default!;
         public int TypeId { get; set; }

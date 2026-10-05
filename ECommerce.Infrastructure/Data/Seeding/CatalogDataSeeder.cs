@@ -25,7 +25,7 @@ namespace ECommerce.Infrastructure.Data.Seeding
                 }
                 var seedRoot = Path.Combine(AppContext.BaseDirectory, "Data Seed");
 
-                await SeedIfEmptyAsync<ProductBrand, int>(seedRoot, "brands.json", ct);
+                await SeedIfEmptyAsync<ProductBrands, int>(seedRoot, "brands.json", ct);
                 await SeedIfEmptyAsync<ProductType, int>(seedRoot, "types.json", ct);
                 await SeedIfEmptyAsync<product, int>(seedRoot, "products.json", ct);
 
@@ -49,7 +49,7 @@ namespace ECommerce.Infrastructure.Data.Seeding
         }
         private async Task SeedIfEmptyAsync<T, TKey>(String rootpath, string filename, CancellationToken ct) where T : BaseEntity<TKey>
         {
-            if (!await dbcontext.Set<T>().AnyAsync())
+            if (await dbcontext.Set<T>().AnyAsync())
             {
                 Console.WriteLine($"Seeding failed .. Data Exists in the table  ");
                 return;
