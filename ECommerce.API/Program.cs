@@ -1,5 +1,8 @@
 using ECommerce.API.Extenions;
+using ECommerce.Application;
+using ECommerce.Domain.Contracts;
 using ECommerce.Infrastructure;
+using ECommerce.Infrastructure.Repostiories;
 using System.Threading.Tasks;
 
 namespace ECommerce.API
@@ -13,9 +16,9 @@ namespace ECommerce.API
             // Add services to the container.
 
             builder.Services.AddControllers();
+
             builder.Services.AddInfrastructureServices(builder.Configuration);
-
-
+            builder.Services.AddApplicationServices();
 
 
             // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle

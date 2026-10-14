@@ -25,9 +25,9 @@ namespace ECommerce.Infrastructure.Data.Seeding
                 }
                 var seedRoot = Path.Combine(AppContext.BaseDirectory, "Data Seed");
 
-                await SeedIfEmptyAsync<ProductBrands, int>(seedRoot, "brands.json", ct);
+                await SeedIfEmptyAsync<ProductBrand, int>(seedRoot, "brands.json", ct);
                 await SeedIfEmptyAsync<ProductType, int>(seedRoot, "types.json", ct);
-                await SeedIfEmptyAsync<product, int>(seedRoot, "products.json", ct);
+                await SeedIfEmptyAsync<Domain.Entities.products.Product, int>(seedRoot, "products.json", ct);
 
                 int result = await dbcontext.SaveChangesAsync(ct);
 

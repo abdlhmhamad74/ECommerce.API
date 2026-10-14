@@ -9,9 +9,9 @@ using System.Threading.Tasks;
 
 namespace ECommerce.Infrastructure.Data.Configuration
 {
-    public class ProductConfiguration:IEntityTypeConfiguration<product>
+    public class ProductConfiguration:IEntityTypeConfiguration<Product>
     {
-        public void Configure(Microsoft.EntityFrameworkCore.Metadata.Builders.EntityTypeBuilder<product> builder)
+        public void Configure(Microsoft.EntityFrameworkCore.Metadata.Builders.EntityTypeBuilder<Product> builder)
         {
             builder.HasOne(p => p.ProductBrand)
                 .WithMany()

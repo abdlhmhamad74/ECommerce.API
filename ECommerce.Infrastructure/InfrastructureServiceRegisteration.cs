@@ -1,5 +1,6 @@
 ﻿using ECommerce.Domain.Contracts;
 using ECommerce.Infrastructure.Data.Seeding;
+using ECommerce.Infrastructure.Repostiories;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -25,6 +26,7 @@ namespace ECommerce.Infrastructure
             });
 
             services.AddKeyedScoped<IDataSeeder, CatalogDataSeeder>("catalog");
+            services.AddScoped<IUnitOfWork, UnitOfWork>();
 
             return services;
         }

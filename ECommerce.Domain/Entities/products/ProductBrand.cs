@@ -7,7 +7,7 @@ using ECommerce.Domain.Common;
 
 namespace ECommerce.Domain.Entities.products
 {
-    public class ProductBrands : BaseEntity<int>
+    public class ProductBrand : BaseEntity<int>
     {  
 
         public string Name { get; set; } = default!;

@@ -7,7 +7,7 @@ using ECommerce.Domain.Common;
 
 namespace ECommerce.Domain.Entities.products
 {
-    public class product: BaseEntity<int>
+    public class Product : BaseEntity<int>
     {
        
        public string Name { get; set;} = default!;
@@ -15,7 +15,7 @@ namespace ECommerce.Domain.Entities.products
        public string PictureUrl { get; set; } = default!;
        public decimal Price { get; set; }
         #region Relationships
-        public ProductBrands ProductBrand { get; set; } = default!;
+        public ProductBrand ProductBrand { get; set; } = default!;
         public int BrandId { get; set; }
         public ProductType ProductType { get; set; } = default!;
         public int TypeId { get; set; }
