@@ -1,10 +1,12 @@
 ﻿using ECommerce.Domain.Common;
 using ECommerce.Domain.Contracts;
 using ECommerce.Infrastructure.Data;
+using ECommerce.Infrastructure.Specification;
 using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Linq.Expressions;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -27,8 +29,18 @@ namespace ECommerce.Infrastructure.Repostiories
 
         public void Update(TEntity entity)
             => dbContext.Set<TEntity>().Update(entity);
+        //Entry point
+        public async Task<IReadOnlyList<TEntity>> GetAllAsync(ISpecification<TEntity, TKey> Spec, CancellationToken ct = default)
+        {
+            var query = SpecificationEvalutor.CreatQuery(dbContext.Set<TEntity>(), Spec);
 
+            return await query.ToListAsync(ct);  //dbcontext.products.include(p=>p.productBrand);
+        }
 
-
+        public async Task<TEntity> GetByIdAsync(ISpecification<TEntity, TKey> Spec, CancellationToken ct = default)
+        {
+            var query = SpecificationEvalutor.CreatQuery(dbContext.Set<TEntity>(), Spec);
+            return await query.FirstOrDefaultAsync(); ////
+        }
     }
 }

@@ -1,0 +1,5 @@
+$kind: http-request
+description: ""
+url: https://localhost:7215/api/ProductControllers/Brands
+method: GET
+order: 2000
