@@ -42,5 +42,10 @@ namespace ECommerce.Infrastructure.Repostiories
             var query = SpecificationEvalutor.CreatQuery(dbContext.Set<TEntity>(), Spec);
             return await query.FirstOrDefaultAsync(); ////
         }
+
+        public async Task<int> CountAsync(ISpecification<TEntity, TKey> Spec, CancellationToken ct = default)
+        {
+            return await SpecificationEvalutor.CreatQuery(dbContext.Set<TEntity>(), Spec).CountAsync(ct);
+        }
     }
 }

@@ -1,4 +1,29 @@
 $kind: http-request
-url: https://localhost:7215/api/ProductControllers/products
+url: https://localhost:7215/api/ProductControllers/products?PageSize=10&PageIndex=1
 method: GET
+queryParams:
+  - key: BrandId
+    value: "2"
+    disabled: true
+    description: ""
+  - key: "typeId "
+    value: "3"
+    disabled: true
+    description: ""
+  - key: Search
+    value: Jacket
+    disabled: true
+    description: ""
+  - key: Sort
+    value: "3"
+    disabled: true
+    description: ""
+  - key: PageSize
+    value: "10"
+    disabled: false
+    description: ""
+  - key: PageIndex
+    value: "1"
+    disabled: false
+    description: ""
 order: 1000

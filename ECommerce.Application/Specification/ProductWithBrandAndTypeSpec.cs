@@ -36,6 +36,8 @@ namespace ECommerce.Application.Specification
                     AddOrderBy(p => p.Id);
                     break;  
             }
+
+            ApplyPagination(queryParams.PageSize, queryParams.PageIndex);
         }
         public ProductWithBrandAndTypeSpec(int id):base(x=>x.Id == id) 
         {
