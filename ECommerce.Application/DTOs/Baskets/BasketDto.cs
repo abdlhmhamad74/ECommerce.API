@@ -1,0 +1,15 @@
+﻿using ECommerce.Application.DTOs.Products;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace ECommerce.Application.DTOs.Baskets
+{
+    public class BasketDto
+    {
+        public string Id { get; set; } = default!; // created by frontend
+        public ICollection<BasketItemDto> Items { get; set; } = new List<BasketItemDto>();
+    }
+}
