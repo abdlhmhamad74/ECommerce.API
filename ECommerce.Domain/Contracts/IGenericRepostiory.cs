@@ -1,0 +1,23 @@
+﻿using ECommerce.Domain.Common;
+using System;
+using System.Buffers.Text;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace ECommerce.Domain.Contracts
+{
+    public interface IGenericRepostiory <TEntity , TKey> where TEntity : BaseEntity<TKey>
+    {
+        void Add(TEntity entity);
+        void Update(TEntity entity);
+        void Delete(TEntity entity);
+        Task<TEntity> GetByIdAsync(TKey id ,CancellationToken ct = default);
+        Task<TEntity> GetByIdAsync(ISpecification<TEntity, TKey> Spec, CancellationToken ct = default);
+        Task<IReadOnlyList<TEntity>>GetAllAsync(CancellationToken ct = default);
+        Task<IReadOnlyList<TEntity>> GetAllAsync(ISpecification<TEntity, TKey>Spec, CancellationToken ct = default);
+        Task<int> CountAsync(ISpecification<TEntity, TKey> Spec, CancellationToken ct = default);
+
+    }
+}
